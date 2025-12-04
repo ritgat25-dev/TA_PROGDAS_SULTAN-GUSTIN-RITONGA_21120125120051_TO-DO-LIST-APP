@@ -1,0 +1,23 @@
+JButton detailsButton = new JButton("Tampilkan Detail");
+
+// listener untuk tombol detail
+detailsButton.addActionListener(e -> {
+    int row = taskTable.getSelectedRow();
+    if (row != -1) {
+        String judul = String.valueOf(tableModel.getValueAt(row, COL_JUDUL));
+        String deskripsi = String.valueOf(tableModel.getValueAt(row, COL_DESKRIPSI));
+        String deadline = String.valueOf(tableModel.getValueAt(row, COL_DEADLINE));
+        String status = String.valueOf(tableModel.getValueAt(row, COL_STATUS));
+
+        // Buat pesan detail (multi-line)
+        String message = "Judul: " + judul + "\n"
+                       + "Deskripsi: " + deskripsi + "\n"
+                       + "Deadline: " + deadline + "\n"
+                       + "Status: " + status;
+
+        // Tampilkan dialog informasi
+        JOptionPane.showMessageDialog(this, message, "Detail Tugas", JOptionPane.INFORMATION_MESSAGE);
+    } else {
+        JOptionPane.showMessageDialog(this, "Pilih baris tugas terlebih dahulu.");
+    }
+});
